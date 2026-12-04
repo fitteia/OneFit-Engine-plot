@@ -1,9 +1,9 @@
-# What plot-go draws
+# What OFE-Plot draws
 
-The current contract, kept up to date with the code. plot-go draws the part
+The current contract, kept up to date with the code. OFE-Plot (`plot-go`) draws the part
 of Grace's format below as gracebat does - measured from gracebat's output
 (how, in [grace-behaviour.md](grace-behaviour.md)) and checked on every
-corpus file within the tolerances stated there ("How closely plot-go
+corpus file within the tolerances stated there ("How closely OFE-Plot
 matches"). It is not a complete Grace: what is listed as not drawn is read,
 warned about, and kept, but not drawn.
 
@@ -130,7 +130,7 @@ directives back as read, so a project opened and saved loses none of them.
 - The Pie-only set type `xycolpat`; its data rows are read as far as they go.
   Axis scales other than normal,
   logarithmic and reciprocal.
-- Anything else plot-go does not know: an unknown directive warns and is
+- Anything else OFE-Plot does not know: an unknown directive warns and is
   kept like these.
 
 Regions (`r0` ...) and graph fixed points are kept without a warning. The
@@ -140,7 +140,7 @@ of enabled settings against `gracebat` confirms neither changes hardcopy output.
 
 Grace hardcopy accepts the listed set types in XY graphs except `xycolpat`
 and `xyr`: the User's Guide restricts those to Pie and Fixed graphs,
-respectively. plot-go draws Fixed graphs and `xyr`; Pie/`xycolpat` remain
+respectively. OFE-Plot draws Fixed graphs and `xyr`; Pie/`xycolpat` remain
 unsupported.
 
 Set-type changes preserve every stored numeric column. Extra columns remain

@@ -1,20 +1,21 @@
 # OneFit-Engine-plot
 
-`plot-go` renders the Grace (xmgrace) project files OneFit writes - the
+OFE-Plot, the OneFit Engine suite's plotter (the command is `plot-go`),
+renders the Grace (xmgrace) project files OneFit writes - the
 `.agr`/`.agr-par` plots of every fit - straight to PDF, EPS and SVG,
 without Grace, Ghostscript or `epstopdf`. It is a batch renderer for the
 part of the Grace format OneFit uses, not a clone of xmgrace; interactive
 plots are the OneFit GUI's job.
 
 Status: steps 1 to 6 of the plan below are done; step 7 is the OneFit
-GUI's Figures editor, in use and growing. What plot-go draws, and
+GUI's Figures editor, in use and growing. What OFE-Plot draws, and
 what it reads and keeps without drawing, is in
 [docs/capabilities.md](docs/capabilities.md): a measured subset of Grace,
-not all of it; what is still to come, in [docs/roadmap.md](docs/roadmap.md). On every corpus file plot-go matches gracebat within stated
+not all of it; what is still to come, in [docs/roadmap.md](docs/roadmap.md). On every corpus file OFE-Plot matches gracebat within stated
 tolerances - primitive by primitive, and on the rendered page - not
 exactly; the tolerances are in
-[docs/grace-behaviour.md](docs/grace-behaviour.md) ("How closely plot-go
-matches"). plot-go also takes gracebat's own command line - the one
+[docs/grace-behaviour.md](docs/grace-behaviour.md) ("How closely OFE-Plot
+matches"). OFE-Plot also takes gracebat's own command line - the one
 OneFit's C core gives Grace, recorded from real fits in
 testdata/gracebat-call* - and writes the EPS and a saved project; without a
 `-param` file it scales the axes from the data, by OneFit's own `--autox`
@@ -78,17 +79,17 @@ OneFit uses to make a fit's movie from `All.pdf`.
 3. Renderer: page/viewport/world coordinates, normal and log axes, ticks
    and tick labels, xy and xydy sets, symbols, line styles, error bars,
    legend, strings, Grace text escapes.
-4. Reference tests: render a curated set of real files with plot-go and
+4. Reference tests: render a curated set of real files with OFE-Plot and
    with `gracebat`, rasterise both, compare within a tolerance, in CI.
 5. A command line compatible with the `gracebat` call OneFit's C core
    makes (`-nxy`, `-settype xydy`, `-param`, `-printfile`, `-device`,
    `-saveall`), writing PDF directly.
-6. The C core uses plot-go when installed and falls back to `gracebat`;
+6. The C core uses OFE-Plot when installed and falls back to `gracebat`;
    `onefite doctor` reports which.
-7. A live, editable preview in the OneFit GUI: the GUI shows plot-go's
+7. A live, editable preview in the OneFit GUI: the GUI shows OFE-Plot's
    SVG - the same drawing as the PDF - and edits (ranges, labels, styles,
    texts) go into the `.agr` and re-render. Both are Artistic 2.0, so the
-   GUI can use plot-go as a library.
+   GUI can use OFE-Plot as a library.
 8. Plots inside other PDFs: `backend.WritePDFForm` gives a drawing as a
    PDF form XObject (numbered from a given object), so a document of many
    pages - OneFit's fit report - places plots as vectors, drawn exactly
@@ -109,10 +110,10 @@ The image/font and text libraries are pinned to `golang.org/x/image v0.45.0`
 and `golang.org/x/text v0.41.0`, including fixes for malformed TIFF and SFNT
 font inputs.
 
-OneFit's C core (OneFit-Engine-C) uses plot-go for its plots when it finds
+OneFit's C core (OneFit-Engine-C) uses OFE-Plot for its plots when it finds
 it on the PATH, and Grace otherwise; `OFE_PLOTTER=grace` forces Grace.
 
-plot-go measures and draws text with the URW base-35 fonts, as Ghostscript
+OFE-Plot measures and draws text with the URW base-35 fonts, as Ghostscript
 and gracebat do, when they are installed: `fonts-urw-base35` on Debian and
 Ubuntu, `urw-base35-fonts` on Fedora and openSUSE, `gsfonts` on Arch; on macOS the onefite-go Homebrew formula installs them (in
 Homebrew's `share/fonts/urw-base35`), as does `brew install --cask
@@ -121,7 +122,7 @@ font-urw-base35` (into `~/Library/Fonts`); or any folder named in
 uses the Liberation fonts it carries: same widths, but legends and justified
 texts can sit 1.5-2 points off gracebat's.
 
-With the URW fonts installed, a PDF that plot-go writes embeds the standard
+With the URW fonts installed, a PDF that OFE-Plot writes embeds the standard
 fonts it uses (Times, Helvetica, Courier, Symbol, ...): a subset of the URW
 font's outlines holding only the glyphs drawn, a Type1C font program as
 Ghostscript embeds when it converts an EPS, with a Unicode map for copying
@@ -131,14 +132,14 @@ named, as the PDF standard allows, and the reader supplies them.
 
 ## Clean-room rule
 
-plot-go is distributed under the Artistic License 2.0 (see
-[LICENSE](LICENSE) and [NOTICE](NOTICE)). Grace is GPL, so plot-go is
+OFE-Plot is distributed under the Artistic License 2.0 (see
+[LICENSE](LICENSE) and [NOTICE](NOTICE)). Grace is GPL, so OFE-Plot is
 written from the format itself and Grace's documentation (the User's
 Guide), never from Grace's source code. `gracebat` is used only as a
 black box: its output is the reference the tests compare against.
 
 Common text controls include underline and overline (`\u…\U`, `\o…\O`);
-plot-go places overlines above the glyphs, correcting Grace's baseline-level
+OFE-Plot places overlines above the glyphs, correcting Grace's baseline-level
 placement. Other controls include relative/absolute size changes
 (`\z{1.5}`, `\Z{1.5}`), horizontal/vertical
 shifts (`\h{}`, `\v{}`), baseline changes (`\V{}`), newlines (`\n`) and

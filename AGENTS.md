@@ -6,6 +6,12 @@ facts belong in this file.
 
 ## What this is
 
+OFE-Plot, the suite's name for this component; its command (and this
+repo's binary) stays `plot-go`, and so do its flags, zip names, the Go
+module and the `# plot-go:` comments it saves (user, 2026-12-04). Write
+"OFE-Plot (`plot-go`)" at a page's first mention, then "OFE-Plot"; keep
+`plot-go` where the text is about the command.
+
 `plot-go`: a batch renderer for the Grace project files (`.agr`,
 `.agr-par`) OneFit writes, replacing the `gracebat` -> EPS -> `epstopdf`
 chain. See README.md for the plan and docs/features.md for exactly which

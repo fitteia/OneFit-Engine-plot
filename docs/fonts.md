@@ -1,6 +1,6 @@
 # Additional fonts
 
-The standard 14 PostScript fonts work as before. Plot-go can also load
+The standard 14 PostScript fonts work as before. OFE-Plot (`plot-go`) can also load
 additional TrueType (`.ttf`) and OpenType (`.otf`, including CFF outlines)
 fonts installed on the machine that renders the figure.
 
@@ -41,11 +41,11 @@ Separate multiple entries with the OS path separator (`:` on Linux/macOS,
 the first matching name wins. Symbolic-link directories are not traversed.
 `OFE_URW_FONTS` is also searched, followed by user font folders, Linux system
 folders, macOS Library/Fonts folders, Homebrew's shared fonts and Windows'
-Fonts folder. Unknown or malformed fonts do not stop a batch: plot-go warns
+Fonts folder. Unknown or malformed fonts do not stop a batch: OFE-Plot warns
 and uses Helvetica for both measurement and output.
 
 TrueType collections (`.ttc`) are searched too, each font in them by its
-own names. A font plot-go cannot draw - one its font reader cannot parse, or
+own names. A font OFE-Plot cannot draw - one its font reader cannot parse, or
 a bitmap-only font such as color emoji - is not listed.
 
 The names found are kept in a cache file, `plot-go/fonts.json` in the
@@ -71,7 +71,7 @@ for selecting/copying text. SVG draws additional fonts as paths even without
 `-outline-text`, avoiding substitution by the browser. Such SVG text is not
 selectable; standard fonts retain the existing selectable native-text option.
 
-No additional font files are shipped with plot-go. OpenType flags forbidding
+No additional font files are shipped with OFE-Plot. OpenType flags forbidding
 embedding, subsetting or outline embedding cause a warned Helvetica fallback.
 Use fonts whose terms permit your intended use and distribution of figures.
 
@@ -94,7 +94,7 @@ OpenType collections (`.otc`), variable-font instance selection, colour fonts
 and Type-1/PFB input are not supported in this first stage. A missing font is
 not fetched from the internet.
 
-This support starts in plot-go v0.2.21. Install a Go port and GUI release
+This support starts in OFE-Plot v0.2.21. Install a Go port and GUI release
 that pins/vendors it before using it in Figures previews. Figures Font buttons
 provide a searchable chooser for installed fonts, including named TTC faces,
 with samples drawn on the rendering server. Imported font maps and inline

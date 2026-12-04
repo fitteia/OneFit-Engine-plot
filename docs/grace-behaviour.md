@@ -30,7 +30,7 @@ Units: viewport units - the page's shorter side is 1, origin bottom left
 - Widths and dash lengths are written to the EPS with 4 decimals of the
   viewport (`[0.0263 0.0158]` for linestyle 3 at `linewidth` 3.5). The
   dashes are computed from the unrounded width, then rounded; the rounding
-  adds up along a long dashed line, so plot-go draws these rounded values
+  adds up along a long dashed line, so OFE-Plot (`plot-go`) draws these rounded values
   in every format (`style-frame-break-top`).
 - Dash patterns, in multiples of the line width:
 
@@ -115,7 +115,7 @@ Units: viewport units - the page's shorter side is 1, origin bottom left
   - every part is cut at the frame (an arrowhead past it is cut or gone).
 - A set's type given after its data (a parameter file's `s0 type`, after
   the data on the command line) keeps the data's columns in order: those
-  past the new type's are dropped, missing ones are 0. Plot-go deliberately
+  past the new type's are dropped, missing ones are 0. OFE-Plot deliberately
   preserves them instead; see Non-destructive display types below.
 - A set the file says nothing more about (measured with `style-defaults`):
   straight line, no symbol, error bars on (place both, size 1, riser clip
@@ -227,10 +227,10 @@ Lines take a pattern too, with no background under them: `line pattern`
 and arrowheads), `symbol pattern` (outlines), `frame pattern` and `legend
 box pattern`. Pattern 0 draws no line.
 
-plot-go writes the same definitions in its EPS, the same bitmap as an
+OFE-Plot writes the same definitions in its EPS, the same bitmap as an
 uncolored tiling pattern in its PDFs, and one SVG `<pattern>` per pattern
 and color. Ghostscript moves pattern tiles by up to a device pixel when it
-renders them (gracebat's EPS and plot-go's PDF alike), so at 144 dpi a
+renders them (gracebat's EPS and OFE-Plot's PDF alike), so at 144 dpi a
 correct pattern and one shifted by a cell look alike: the tests check
 patterns cell by cell at 10 pixels a cell instead
 (`TestPatternCellsMatchGracebat`, `TestSVGPatterns`).
@@ -240,7 +240,7 @@ patterns cell by cell at 10 pixels a cell instead
 - A negative color, font, pattern, line style, type, symbol, character,
   count, precision, skip, stagger or justification: gracebat prints
   "Negative value supplied for non-negative" and the field keeps the value
-  it had before that line (a default, if nothing set it yet). plot-go does
+  it had before that line (a default, if nothing set it yet). OFE-Plot does
   the same, with a warning.
 - A negative `linewidth` is "Negative linewidth" and becomes 0 (drawn
   0.0004 wide, as above).
@@ -290,7 +290,7 @@ Measured with `style-ticks-spec-ticks` and `style-ticks-spec-both`.
   drawn. `ticklabel skip` counts the majors as drawn.
 - Entries are numbered 0 to 255: a larger number is "Number of ticks
   exceeds maximum" and gracebat then crashes (SIGSYS) without a page;
-  plot-go ignores that entry, with a warning. A `tick spec` count above 256
+  OFE-Plot ignores that entry, with a warning. A `tick spec` count above 256
   works as 256.
 
 ## Axis sides, offsets, labels
@@ -355,7 +355,7 @@ Measured with `style-axes-alt` and black-box runs of gracebat.
   size 1 on the normal side, general format, precision 5.
 - Grace does not save them: `-saveall` writes `altxaxis off` even for one
   that is on and drawn, and none of its settings. A file with one comes
-  from plot-go's writer (the Figures editor) or is written by hand; plot-go
+  from OFE-Plot's writer (the Figures editor) or is written by hand; OFE-Plot
   writes them whole.
 
 ## Tick label formulas
@@ -463,7 +463,7 @@ Measured with `style-axes-reciprocal` and `-reciprocal-zero`.
 - Strings use the fonts' advance widths; kerning is disabled unless requested.
 - Text encoding (gracebat's EPS prolog defines it): Latin-1, except that 39
   is quoteright, 45 the hyphen (not minus) and 96 the grave accent, as in
-  Adobe Standard. plot-go's EPS, PDF and SVG use the same.
+  Adobe Standard. OFE-Plot's EPS, PDF and SVG use the same.
 - Every label is aligned by the box of its whole typeset string: ink,
   except that the box starts at the pen origin rather than the first ink
   (a leading "1" has a wide left margin, and gracebat ignores it):
@@ -507,7 +507,7 @@ Measured with `style-axes-reciprocal` and `-reciprocal-zero`.
   computing, 7 ddmmyy ... 23 yymmddhms, 24 degreeslon ... 31 mmsslat. A
   number Grace does not know (OneFit wrote 60) draws as decimal - and is saved as "unknown", which gracebat then rejects when it
   reads its own project back, so that project no longer draws what it
-  printed. plot-go saves the format by name.
+  printed. OFE-Plot saves the format by name.
 - Defaults for what a file leaves out: format general, precision 5 (a
   "ticklabel prec" line without a value is ignored, leaving 5).
 - Strings (`with string`), in view or world coordinates, are placed by
@@ -526,7 +526,7 @@ Measured with `style-axes-reciprocal` and `-reciprocal-zero`.
   ("Negative value supplied for non-negative") and the rotation kept.
 
 Text is measured with the URW base-35 fonts' glyphs, as gracebat does (its
-fonts are those files): plot-go reads each character's ink box from the
+fonts are those files): OFE-Plot reads each character's ink box from the
 installed URW OpenType font (Debian's fonts-urw-base35, macOS's
 ~/Library/Fonts from the font-urw-base35 cask, or $OFE_URW_FONTS) and
 falls back to Adobe's metrics, whose ink
@@ -543,7 +543,7 @@ up to about 0.0006.
   time it draws at, not the file's `timestamp def` - C's date format,
   "Sun Oct 11 23:25:03 2026" (local time) - from the timestamp's place
   (view coordinates; the pen origin, as strings), rotated by `rot`, in its
-  font, char size (0.028 per unit) and color, drawn last of all. plot-go
+  font, char size (0.028 per unit) and color, drawn last of all. OFE-Plot
   does the same; $SOURCE_DATE_EPOCH (seconds, shown in UTC) fixes the time
   for reproducible output (the pixel tests set it to the reference's).
 
@@ -636,7 +636,7 @@ opposite` with `bar on`, further ones moved out by `offset 0, d` - matches
 gracebat within the usual tolerances, with two and three graphs, a shared x
 or y, and one shifted off its base (`figure/overlay_test.go`).
 
-## How closely plot-go matches
+## How closely OFE-Plot matches
 
 Close, within stated tolerances - not identical. Two kinds of test, on
 every corpus file (`testdata/corpus`, gracebat's output in `testdata/ref`):
@@ -650,7 +650,7 @@ every corpus file (`testdata/corpus`, gracebat's output in `testdata/ref`):
   degree. A clipped fill's outline may start at another vertex or repeat
   one (same area). Each compared property has a test that changes it alone
   and must be caught.
-- Pixels (`backend`): plot-go's EPS, PDF and SVG, rendered at 144 dpi,
+- Pixels (`backend`): OFE-Plot's EPS, PDF and SVG, rendered at 144 dpi,
   against gracebat's EPS rendered the same way. A pixel differs when a
   channel is more than 96 of 255 off and no pixel within 2 (text may sit a
   fraction of a point apart) matches; at most 0.2% of the inked pixels may
@@ -660,7 +660,7 @@ every corpus file (`testdata/corpus`, gracebat's output in `testdata/ref`):
 
 What this covers is the corpus: the features listed in this file, as
 OneFit and the Figures editor use them - not all of Grace (see
-docs/features.md for what plot-go does not draw).
+docs/features.md for what OFE-Plot does not draw).
 
 ## PNG
 
@@ -676,7 +676,7 @@ Measured with `gracebat -hdevice PNG` (and `-pexec 'DEVICE "PNG" DPI n'`):
   non-zero (a star drawn in one stroke keeps its middle empty) - the
   User's Guide says the raster devices have only that rule.
 
-plot-go's own `-format png` is at 300 dpi unless `-dpi` says otherwise
+`plot-go`'s own `-format png` is at 300 dpi unless `-dpi` says otherwise
 (72 is too coarse for a publication); gracebat's command line
 (`-hdevice PNG`) gets gracebat's 72, or the `-pexec` DPI. Unlike
 gracebat's, its PNG is cropped to the drawing, as its PDF, EPS and SVG are
@@ -711,7 +711,7 @@ xmin, ymin, xmax, ymax"), whatever form the parameter file used.
 
 ## End to end
 
-With plot-go standing in for `grace` on the PATH (for one command only),
+With `plot-go` standing in for `grace` on the PATH (for one command only),
 all nine OneFit-Engine test suites were fitted on a OneFit server twice -
 with Grace and with plot-go: the same 110 plots, PDFs and zip archives
 come out, and every plot matches gracebat's pixel for pixel (worst 0.014%
@@ -737,7 +737,7 @@ stable even though Grace omits these fields when an axis is off.
   5 uses the third numeric column, including an error-bar column. When
   the requested value is absent, only prepend/append remain. Type 0
   also draws prepend/append if nonempty. Types beyond 5 draw nothing
-  (Grace reports an invalid annotation type); plot-go warns too.
+  (Grace reports an invalid annotation type); OFE-Plot warns too.
 - Prepend and append surround the whole label, including an X/Y pair.
   Formatting uses the same formats as tick labels; Grace text escapes
   are processed after formatting. A quoted label is not another numeric
@@ -758,7 +758,7 @@ stable even though Grace omits these fields when an axis is off.
   and arbitrary rotation are independent of the symbols.
 
 The automated suite compares every new fixture's drawing against its
-Grace EPS, checks that Grace draws plot-go's saved copy the same way,
+Grace EPS, checks that Grace draws OFE-Plot's saved copy the same way,
 and checks model/save/reopen and imported-label independence. Fixtures
 cover types 0 through 5, missing third columns, superscripts, color/font/
 size/exponential precision, 37/90-degree rotation, offsets, skip, symbols,
@@ -781,7 +781,7 @@ row skipping and legend placement are covered by the renderer comparisons.
 The Grace User's Guide defines `xyz` as the same XY plot with a third numeric
 value available for point annotation. A black-box EPS comparison confirms the
 third column is shown when annotated values are enabled with type 5 (the third
-numeric column), and does not change the point geometry. plot-go uses the same
+numeric column), and does not change the point geometry. OFE-Plot uses the same
 line, symbol, clipping, skip and annotation behavior as `xy`.
 
 ## Hi/Lo/Open/Close candles (`xyhilo`)
@@ -827,9 +827,9 @@ width and style. Turning error bars off hides both whiskers and caps while
 leaving the box and median. The set is supported only in XY graphs.
 
 ### Non-destructive display types (intentional difference)
-Plot-go retains all numeric columns when a set type changes, including columns
+OFE-Plot retains all numeric columns when a set type changes, including columns
 unused by the selected display type. Unlike Grace's resizing, it never drops
 trailing values or fills missing columns. Rows with fewer than x/y are rejected;
 rows missing columns required by their display type remain stored but are not
 drawn. Numeric data is written with round-trip float64 precision. Opening such
-a project in Grace may resize its data; this preservation applies to plot-go.
+a project in Grace may resize its data; this preservation applies to OFE-Plot.

@@ -4,13 +4,13 @@ Copyright (c) 2026 Pedro Sebastião.
 
 This project is distributed under the Artistic License 2.0; see LICENSE.
 
-plot-go reads and renders the project file format of Grace (xmgrace), a
+OFE-Plot (plot-go) reads and renders the project file format of Grace (xmgrace), a
 separate program distributed under the GNU GPL, version 2 or later. It is
 an independent implementation written from the file format and Grace's
 documentation; it contains no Grace source code. Grace's own gracebat is
 used only as an external reference in tests.
 
-The standard PDF fonts plot-go refers to (Times-Roman, Helvetica, Symbol)
+The standard PDF fonts OFE-Plot refers to (Times-Roman, Helvetica, Symbol)
 are named, not embedded; the viewer supplies them.
 
 internal/afm/adobe-core14/ holds Adobe's Core 14 AFM font metric files,
@@ -21,7 +21,7 @@ These metrics are embedded in the plot-go program; so is MustRead.html,
 which `plot-go -notices` prints together with this NOTICE and the LICENSE.
 
 To draw text as shapes (plot-go -outline-text, and the OneFit GUI's
-preview), plot-go embeds the Liberation fonts - metric-compatible with
+preview), OFE-Plot embeds the Liberation fonts - metric-compatible with
 Helvetica, Times and Courier - from github.com/go-fonts/liberation:
 Digitized data copyright (c) 2010 Google Corporation, with Reserved Font
 Arimo, Tinos and Cousine; Copyright (c) 2012 Red Hat, Inc., with Reserved
@@ -30,13 +30,13 @@ Font Name Liberation. They are licensed under the SIL Open Font License
 (internal/glyph/go-fonts-LICENSE). plot-go -notices prints both. The fonts
 are used unmodified and are not sold on their own.
 
-Reading and drawing the fonts, plot-go compiles in golang.org/x/image and
+Reading and drawing the fonts, OFE-Plot compiles in golang.org/x/image and
 golang.org/x/text: Copyright 2009 The Go Authors, under a BSD license with
 an additional patent grant (internal/glyph/x-image-LICENSE and -PATENTS,
 x-text-LICENSE and -PATENTS). plot-go -notices prints them too.
 
 Where the URW base-35 fonts are installed as OpenType (Debian's
-fonts-urw-base35, a Ghostscript dependency), plot-go reads their outlines
+fonts-urw-base35, a Ghostscript dependency), OFE-Plot reads their outlines
 from the system at run time instead, to draw the very glyphs Ghostscript
 puts in OneFit's PDFs. Those fonts (AGPL-3 with a font exception) are not
-part of plot-go and are not distributed with it.
+part of OFE-Plot and are not distributed with it.

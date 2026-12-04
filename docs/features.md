@@ -1,7 +1,7 @@
-# What plot-go has to draw
+# What OFE-Plot has to draw
 
-History: the inventory plot-go started from (2026-10-09), what OneFit's
-own files used then. What plot-go draws now - more than this, and what it
+History: the inventory OFE-Plot (`plot-go`) started from (2026-10-09), what OneFit's
+own files used then. What OFE-Plot draws now - more than this, and what it
 does not - is in [capabilities.md](capabilities.md).
 
 Derived from `inventory.md`: 704 distinct `.agr`/`.agr-par` files written
@@ -85,13 +85,13 @@ features found in the original OneFit inventory; see
 
 A few files have values Grace itself would reject or ignore:
 `xaxis ticklabel format unknown` (2 files), `xaxis ticklabel format 60` (1)
-and `xaxis ticklabel prec` with no value (4 parameter files). plot-go warns
+and `xaxis ticklabel prec` with no value (4 parameter files). OFE-Plot warns
 and keeps going, as gracebat does; for an unknown format gracebat draws
 numbers in its default `general` format ("100"; testdata/ref/test1-13.png),
-and so does plot-go.
+and so does OFE-Plot.
 
 Parameter files (`.agr-par`) write their directives without the leading
-`@`; Grace accepts both, and so does plot-go.
+`@`; Grace accepts both, and so does OFE-Plot.
 
 ## Not needed
 
@@ -126,7 +126,7 @@ for examples, embedding restrictions and the remaining Latin-1 limitation.
 
 ### Drawing object layers
 
-Plot-go adds three drawing-object layers. The default layer follows Grace: an
+OFE-Plot adds three drawing-object layers. The default layer follows Grace: an
 object draws over the data curves and axes, then under text and legends.
 **Behind data** draws the object after the graph background/grid but before its
 curves and axes; page-attached objects draw before all graphs. This lets curves

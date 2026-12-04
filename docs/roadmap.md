@@ -1,6 +1,6 @@
 # Roadmap
 
-What plot-go does not draw yet, and in which order it is to be done.
+What OFE-Plot (`plot-go`) does not draw yet, and in which order it is to be done.
 [capabilities.md](capabilities.md) is what it draws now. Every gap below is
 read, warned about and kept when a project is saved; none of them is on in
 the files OneFit itself writes ([inventory.md](inventory.md)), so they
@@ -16,7 +16,7 @@ then vendored in the GUI and pinned in the debs.
   sharing its x or y axis, keeps that axis linked (`figure.Overlay`,
   `SyncLinks`, `Unlink`, `OverlayShift`, `ArrangeOverlays`). The link is a
   `# plot-go: gN overlays gM shared x|y` comment; the rest is plain Grace,
-  drawn by gracebat as by plot-go (`figure` tests compare them). v0.2.40:
+  drawn by gracebat as by OFE-Plot (`figure` tests compare them). v0.2.40:
   legends of an overlay kept apart, and overlays without a link found
   (`Candidates`) and linked as they are (`Link`). v0.2.41: a shared axis's
   label edited on a copy that does not draw it is no longer lost; overlay
@@ -72,7 +72,7 @@ then vendored in the GUI and pinned in the debs.
 
 - **Foreground annotations**: v0.2.22. Optional per-object On top setting
   draws shapes above legends and text while retaining coordinate attachment.
-  Saved as a plot-go comment extension; unmarked Grace projects are unchanged.
+  Saved as a `# plot-go:` comment extension; unmarked Grace projects are unchanged.
 
 - **Common text controls**: v0.2.17. Underline and overline, relative/absolute zoom,
   vertical and horizontal shifts, baseline changes, newlines, hexadecimal
@@ -97,11 +97,11 @@ then vendored in the GUI and pinned in the debs.
 - **Regions and fixed points**: measured against `gracebat` and the Grace
   User's Guide. Enabled regions select data for analyses and transformations;
   fixed points set the interactive locator origin. Neither changes hardcopy
-  output, so plot-go preserves these directives without warning rather than
+  output, so OFE-Plot preserves these directives without warning rather than
   implementing them as drawing features.
 
 - **Remaining graph-specific set type surveyed**: `xycolpat` draws in Pie
-  graphs; Grace rejects it in XY graphs. plot-go does not yet render Pie
+  graphs; Grace rejects it in XY graphs. OFE-Plot does not yet render Pie
   graphs or `xycolpat`.
 
 - PNG output (`-format png`, gracebat's `-hdevice PNG`) through an
@@ -122,7 +122,7 @@ then vendored in the GUI and pinned in the debs.
 - **Axis scales** beyond normal, logarithmic and reciprocal.
 - **Further font support**: OpenType collections (`.otc`), variable/colour fonts, Unicode
   text beyond the current Latin-1 encoding and font-specific shaping/ligatures.
-- **Packages**: RPM, SUSE and Arch packages of plot-go.
+- **Packages**: RPM, SUSE and Arch packages of OFE-Plot.
 
 ## Additional fonts: v0.2.21
 
@@ -137,6 +137,6 @@ faces, outlines and measured text metrics.
   (`OFE_FONT_PATH`). Standard font output remains unchanged.
 - Self-contained PDF/EPS vector glyph subsets and outlined SVG, including
   selectable PDF text. Embedding-restricted fonts use a warned fallback.
-- The GUI and OFE-Go pin and vendor plot-go; OFE-Raku pins its installer.
+- The GUI and OFE-Go pin and vendor OFE-Plot; OFE-Raku pins its installer.
   Figures provides a searchable font chooser with server-rendered samples.
   Imported font maps and `\f{font-name}` switches remain supported.
