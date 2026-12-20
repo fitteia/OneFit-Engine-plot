@@ -8,6 +8,7 @@ part of the Grace format OneFit uses, not a clone of xmgrace; interactive
 plots are the OneFit GUI's job.
 
 Created and maintained by Pedro Sebastião, with development assistance from Claude and Codex.
+The earliest documented assistance dates to 16 August 2026 for Claude and 21 August 2026 for Codex.
 
 Status: steps 1 to 6 of the plan below are done; step 7 is the OneFit
 GUI's Figures editor, in use and growing. What OFE-Plot draws, and
