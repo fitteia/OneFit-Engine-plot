@@ -7,6 +7,8 @@ without Grace, Ghostscript or `epstopdf`. It is a batch renderer for the
 part of the Grace format OneFit uses, not a clone of xmgrace; interactive
 plots are the OneFit GUI's job.
 
+Created and maintained by Pedro Sebastião, with development assistance from Claude and Codex.
+
 Status: steps 1 to 6 of the plan below are done; step 7 is the OneFit
 GUI's Figures editor, in use and growing. What OFE-Plot draws, and
 what it reads and keeps without drawing, is in
