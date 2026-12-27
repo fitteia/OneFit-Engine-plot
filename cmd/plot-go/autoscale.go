@@ -17,8 +17,31 @@ import (
 // 0.9 times the smallest value to 1.1 times the largest. The ranges hold
 // the error bars too. The rest is OneFit's own project template
 // (ofetemplate.go), so a bare plot has the suite's line widths and layout.
+// Two things beyond OneFit's rule, so a bare plot reads where gracebat's
+// would not: a larger x step when the tick labels would run into each other
+// (xLabelsFit), and each set in a colour of its own (setColor).
 
 const autoIntervals = 5
+
+// The template's x axis, for xLabelsFit: its viewport width, its tick
+// labels' char size, the font size per unit of char size (render's
+// charUnit) and Helvetica's widths (em) of the characters a decimal label
+// has.
+const (
+	xViewWidth   = 1.038397 - 0.183247
+	xLabelSize   = 1.5 * 0.028
+	digitWidth   = 0.556
+	minusWidth   = 0.333
+	pointWidth   = 0.278
+	labelGapDigs = 1 // at least a digit's width between two labels
+)
+
+// setColors is Grace's order of set colours (s0 black, s1 red, s2 green,
+// ...) without yellow (5) and light grey (7), which do not show on white.
+var setColors = []int{1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15}
+
+// setColor is set k's colour: one set stays black, as OneFit draws data.
+func setColor(k int) int { return setColors[k%len(setColors)] }
 
 // errorColumns gives, for each set type readData loads, the columns of
 // its x and y errors (see agr.Columns: dxdx is right then left, dydy up
@@ -99,6 +122,68 @@ func (g *graceRun) extent(axis int, log bool) (lo, hi float64, ok bool) {
 
 // scaleAxis is OneFit's rule for one axis over [lo, hi].
 func scaleAxis(lo, hi float64, log bool) axisScale {
+	return scaleAxisFrom(lo, hi, log, 0)
+}
+
+// scaleXAxis is scaleAxis for the x axis: when the tick labels would
+// touch, the next step of the 2/5/10 series, with the same quarter-step ends.
+func scaleXAxis(lo, hi float64, log bool) axisScale {
+	s := scaleAxis(lo, hi, log)
+	for i := 0; i < 8 && !log && !xLabelsFit(s); i++ {
+		s = scaleAxisFrom(lo, hi, log, nextStep(s.step))
+	}
+	return s
+}
+
+// nextStep is the step after step in the series 1, 2, 5, 10, 20, ...
+func nextStep(step float64) float64 {
+	mag := math.Pow(10, math.Floor(math.Log10(step)+1e-9))
+	for _, m := range []float64{2, 5, 10} {
+		if m*mag > step*(1+1e-9) {
+			return round12(m * mag)
+		}
+	}
+	return round12(20 * mag)
+}
+
+// labelWidth is a decimal tick label's width in viewport units.
+func labelWidth(v float64, prec int) float64 {
+	w := 0.0
+	for _, c := range strconv.FormatFloat(v, 'f', prec, 64) {
+		switch c {
+		case '-':
+			w += minusWidth
+		case '.':
+			w += pointWidth
+		default:
+			w += digitWidth
+		}
+	}
+	return w * xLabelSize
+}
+
+// xLabelsFit reports whether every two neighbouring x tick labels of s have
+// at least a digit's width between them.
+func xLabelsFit(s axisScale) bool {
+	n := math.Round((s.max - s.min) / s.step)
+	if n < 1 {
+		return true
+	}
+	spacing := xViewWidth / n
+	gap := labelGapDigs * digitWidth * xLabelSize
+	prev := labelWidth(s.min, s.prec)
+	for k := 1.0; k <= n; k++ {
+		w := labelWidth(round12(s.min+k*s.step), s.prec)
+		if (prev+w)/2+gap > spacing {
+			return false
+		}
+		prev = w
+	}
+	return true
+}
+
+// scaleAxisFrom is OneFit's rule with the step given (0: OneFit's own).
+func scaleAxisFrom(lo, hi float64, log bool, given float64) axisScale {
 	if log {
 		return axisScale{min: 0.9 * lo, max: 1.1 * hi, step: 10, minor: 9, prec: 0, format: "power"}
 	}
@@ -118,6 +203,9 @@ func scaleAxis(lo, hi float64, log bool) axisScale {
 			step = m * mag
 			break
 		}
+	}
+	if given > 0 {
+		step = given
 	}
 	s := axisScale{
 		min:    round12(math.Floor((lo-step/4)/step) * step),
@@ -163,7 +251,11 @@ func (g *graceRun) autoSettings() (before, after string) {
 			g.warn("no " + name + " values to scale the " + name + " axis from; 0 to 1 used")
 			lo, hi = 0, 1
 		}
-		axes[i] = scaleAxis(lo, hi, log)
+		if i == 0 {
+			axes[i] = scaleXAxis(lo, hi, log)
+		} else {
+			axes[i] = scaleAxis(lo, hi, log)
+		}
 	}
 	num := func(v float64) string { return strconv.FormatFloat(v, 'g', -1, 64) }
 	scale := func(log bool) string {
@@ -189,7 +281,7 @@ func (g *graceRun) autoSettings() (before, after string) {
 			symbol, line = "1", "0"
 		}
 		b.WriteString(strings.NewReplacer("{k}", strconv.Itoa(k), "{type}", d.typ, "{symbol}", symbol,
-			"{line}", line, "{errorbar}", "on").Replace(ofeSet))
+			"{line}", line, "{errorbar}", "on", "{color}", strconv.Itoa(setColor(k))).Replace(ofeSet))
 	}
 	return paramText(b.String()), a.String()
 }

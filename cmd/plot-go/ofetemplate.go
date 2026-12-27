@@ -263,9 +263,9 @@ const ofeSet = `    s{k} hidden false
     s{k} type {type}
     s{k} symbol {symbol}
     s{k} symbol size 1
-    s{k} symbol color 1
+    s{k} symbol color {color}
     s{k} symbol pattern 1
-    s{k} symbol fill color 1
+    s{k} symbol fill color {color}
     s{k} symbol fill pattern 0
     s{k} symbol linewidth 2.0
     s{k} symbol linestyle 1
@@ -275,7 +275,7 @@ const ofeSet = `    s{k} hidden false
     s{k} line type {line}
     s{k} line linestyle 1
     s{k} line linewidth 2.0
-    s{k} line color 1
+    s{k} line color {color}
     s{k} line pattern 1
     s{k} baseline type 0
     s{k} baseline off
@@ -297,7 +297,7 @@ const ofeSet = `    s{k} hidden false
     s{k} avalue offset 0.000000 , 0.000000
     s{k} errorbar {errorbar}
     s{k} errorbar place both
-    s{k} errorbar color 1
+    s{k} errorbar color {color}
     s{k} errorbar pattern 1
     s{k} errorbar size 1.000000
     s{k} errorbar linewidth 1.0

@@ -30,6 +30,11 @@ every directive appears in all 704 files.
   times the largest. The rest is OneFit's own `.agr-par` template - page,
   view, axes, line widths, legend and frame; sets with error bars drawn as
   OneFit's data (symbols, error bars on), the others as its curves (lines).
+  Two things go beyond OneFit's rule so such a plot reads: when the x tick
+  labels would run into each other (as `100000 120000`), the x step is the
+  next of 2, 5 or 10 times a power of ten; and each set has a colour of its
+  own, in Grace's order without yellow and light grey (one set stays
+  black).
 - Frame: type 0, black, linestyle 1.
 
 ## Axes

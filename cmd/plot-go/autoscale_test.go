@@ -113,3 +113,49 @@ func TestDataWindowGivenIsKept(t *testing.T) {
 		t.Errorf("project:\n%s", project)
 	}
 }
+
+// TestXLabelsDoNotTouch: OneFit's step for 333 to 100000 is 20000, whose
+// six-digit labels touch (100000 120000); the next step, 50000, keeps
+// OneFit's quarter-step ends. Narrow labels keep OneFit's step.
+func TestXLabelsDoNotTouch(t *testing.T) {
+	if s := scaleAxis(333, 100000, false); s.step != 20000 || xLabelsFit(s) {
+		t.Fatalf("OneFit's own step %+v: want 20000, labels touching", s)
+	}
+	want := axisScale{min: -50000, max: 150000, step: 50000, minor: 1, format: "decimal"}
+	if got := scaleXAxis(333, 100000, false); got != want {
+		t.Errorf("scaleXAxis(333, 100000) = %+v, want %+v", got, want)
+	}
+	for _, c := range [][2]float64{{0, 360}, {1, 4}, {0.013, 0.087}, {-3.2, 7.1}} {
+		if got, own := scaleXAxis(c[0], c[1], false), scaleAxis(c[0], c[1], false); got != own {
+			t.Errorf("scaleXAxis(%g, %g) = %+v, want OneFit's %+v", c[0], c[1], got, own)
+		}
+	}
+	if got, own := scaleXAxis(0.0015, 1e6, true), scaleAxis(0.0015, 1e6, true); got != own {
+		t.Errorf("a log x axis changed: %+v, want %+v", got, own)
+	}
+	project, _ := bare(t, []string{"-nxy", "w.dat"}, map[string]string{"w.dat": "333 1\n100000 2\n"})
+	if !strings.Contains(project, "@    xaxis  tick major 50000\n") {
+		t.Errorf("project's x step is not 50000")
+	}
+}
+
+// TestSetColors: each bare set in its own colour (Grace's order without
+// yellow and light grey); a single set stays black.
+func TestSetColors(t *testing.T) {
+	project, _ := bare(t, []string{"-nxy", "c.dat", "-settype", "xydy", "g.dat"}, map[string]string{
+		"c.dat": "1 2 3 4 5 6\n2 4 5 6 7 8\n",
+		"g.dat": "1 2.1 0.2\n2 3.9 0.3\n",
+	})
+	for _, want := range []string{
+		"@    s0 line color 1", "@    s1 line color 2", "@    s2 line color 3", "@    s3 line color 4",
+		"@    s4 line color 6", "@    s5 symbol color 8", "@    s5 errorbar color 8",
+	} {
+		if !strings.Contains(project, want+"\n") {
+			t.Errorf("project lacks %q", want)
+		}
+	}
+	one, _ := bare(t, []string{"-settype", "xydy", "g.dat"}, map[string]string{"g.dat": "1 2 0.1\n2 3 0.1\n"})
+	if !strings.Contains(one, "@    s0 symbol color 1\n") || !strings.Contains(one, "@    s0 errorbar color 1\n") {
+		t.Errorf("a single set is not black")
+	}
+}
