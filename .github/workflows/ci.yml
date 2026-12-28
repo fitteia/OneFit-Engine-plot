@@ -4,12 +4,9 @@ name: CI
 # Debian containers - trixie (stable, must pass) and forky (testing, the
 # next stable: allowed to fail, an early warning; the weekly run catches it
 # moving between pushes).
+# Started by hand only (Actions -> Run workflow): GitHub Actions are
+# not used for tests or releases (RELEASING.md in OneFit-Engine-Releases).
 on:
-  pull_request:
-  push:
-    branches: [unstable, main]
-  schedule:
-    - cron: '23 5 * * 1'
   workflow_dispatch:
 
 permissions:
