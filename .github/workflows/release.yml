@@ -4,8 +4,8 @@ name: Release
 # built for Linux (amd64, arm64), macOS (Intel, Apple Silicon) and Windows,
 # published as a GitHub Release with SHA256SUMS. OneFit's installers
 # download the binary for their platform from their explicitly pinned release.
-# Started by hand only (Actions -> Run workflow): GitHub Actions are
-# not used for tests or releases (RELEASING.md in OneFit-Engine-Releases).
+# Started by hand only (Actions -> Run workflow, on the tag): see
+# RELEASING.md in OneFit-Engine-Releases.
 on:
   workflow_dispatch:
 
